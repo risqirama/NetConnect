@@ -452,3 +452,36 @@ UDP STREAM
     border: 1px solid rgba(255, 255, 255, 0.08) !important;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3) !important;
 }
+
+/* ==========================================
+   PAGE TRANSITIONS
+   ========================================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeOutDown {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+}
+
+.page-animate {
+    animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.page-animate.fade-out {
+    animation: fadeOutDown 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

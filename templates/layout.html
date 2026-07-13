@@ -32,7 +32,7 @@
     <div class="container">
 
         <a class="navbar-brand fw-bold fs-3"
-           href="/dashboard">
+           href="/">
 
             🌐 NetConnect
 
@@ -97,7 +97,7 @@
 
 </nav>
 
-<div class="container py-5">
+<div class="container py-5 page-animate">
 
     {% with messages = get_flashed_messages(with_categories=true) %}
 
@@ -127,6 +127,38 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const container = document.querySelector(".page-animate");
+    if (!container) return;
+
+    // Menangani semua navigasi internal untuk efek fade-out
+    document.querySelectorAll("a").forEach(link => {
+        const href = link.getAttribute("href");
+        
+        // Lewati anchor link, external link, link kosong, dan logout
+        if (
+            href && 
+            href.startsWith("/") && 
+            !href.startsWith("/logout") && 
+            !href.startsWith("#") &&
+            !link.getAttribute("target")
+        ) {
+            link.addEventListener("click", e => {
+                // Pastikan bukan click tengah/klik kanan/mod key
+                if (e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    container.classList.add("fade-out");
+                    setTimeout(() => {
+                        window.location.href = href;
+                    }, 220); // Sedikit di bawah durasi CSS fade-out untuk kecepatan responsif
+                }
+            });
+        }
+    });
+});
+</script>
 
 </body>
 
