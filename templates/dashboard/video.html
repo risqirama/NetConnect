@@ -1,0 +1,184 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+UDP Live Streaming
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- Header -->
+
+    <div class="card dashboard-banner shadow-lg border-0 mb-4">
+
+        <div class="card-body p-5">
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-8">
+
+                    <h1 class="fw-bold text-white">
+
+                        🎥 UDP Live Streaming
+
+                    </h1>
+
+                    <p class="text-light mt-3">
+
+                        Monitoring video secara realtime menggunakan
+                        protokol UDP Socket.
+
+                    </p>
+
+                </div>
+
+                <div class="col-lg-4 text-center">
+
+                    <i class="bi bi-camera-video-fill display-1 text-white"></i>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Video -->
+
+    <div class="card shadow-lg border-0">
+
+        <div class="card-body text-center">
+
+            <div class="video-box">
+
+                <img
+
+                    src="{{ url_for('video.video_feed') }}"
+
+                    class="img-fluid"
+
+                    alt="UDP Streaming">
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Status -->
+
+    <div class="row mt-4">
+
+        <div class="col-md-3">
+
+            <div class="feature-card">
+
+                <h5>
+
+                    Protocol
+
+                </h5>
+
+                <span class="badge bg-primary">
+
+                    UDP
+
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="feature-card">
+
+                <h5>
+
+                    Host
+
+                </h5>
+
+                <span class="badge bg-success">
+
+                    127.0.0.1
+
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="feature-card">
+
+                <h5>
+
+                    Port
+
+                </h5>
+
+                <span class="badge bg-warning text-dark">
+
+                    5002
+
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="feature-card">
+
+                <h5>
+
+                    Status
+
+                </h5>
+
+                <span class="badge bg-success">
+
+                    ● LIVE
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Action -->
+
+    <div class="text-center mt-5">
+
+        <a href="/video"
+
+            class="btn btn-primary btn-lg me-3">
+
+            <i class="bi bi-arrow-clockwise"></i>
+
+            Refresh Stream
+
+        </a>
+
+        <a href="/dashboard"
+
+            class="btn btn-outline-light btn-lg">
+
+            <i class="bi bi-house-fill"></i>
+
+            Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

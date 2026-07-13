@@ -1,0 +1,281 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- Welcome Banner -->
+    <div class="card border-0 shadow-lg mb-4 dashboard-banner">
+
+        <div class="card-body p-5">
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-8">
+
+                    <h1 class="fw-bold text-white">
+
+                        👋 Welcome Back,
+
+                        <span class="text-info">
+
+                            {{ user.fullname }}
+
+                        </span>
+
+                    </h1>
+
+                    <p class="text-light mt-3">
+
+                        Selamat datang di <b>NetConnect</b>.
+                        Sistem Client-Server berbasis Flask yang
+                        mengimplementasikan Login Authentication,
+                        SMTP Email, TCP File Transfer, dan UDP Video Streaming.
+
+                    </p>
+
+                </div>
+
+                <div class="col-lg-4 text-center">
+
+                    <img
+
+                    src="https://cdn-icons-png.flaticon.com/512/2885/2885417.png"
+
+                    width="180">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Feature Cards -->
+
+    <div class="row g-4">
+
+        <!-- Upload -->
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+
+                    📁
+
+                </div>
+
+                <h4>
+
+                    TCP Upload
+
+                </h4>
+
+                <p>
+
+                    Upload file melalui Socket TCP secara realtime.
+
+                </p>
+
+                <a href="/upload"
+
+                    class="btn btn-primary w-100">
+
+                    Open
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- UDP -->
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+
+                    🎥
+
+                </div>
+
+                <h4>
+
+                    UDP Streaming
+
+                </h4>
+
+                <p>
+
+                    Live video streaming menggunakan UDP Socket.
+
+                </p>
+
+                <a href="/video"
+
+                    class="btn btn-success w-100">
+
+                    Open
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- SMTP -->
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+
+                    📧
+
+                </div>
+
+                <h4>
+
+                    SMTP Mail
+
+                </h4>
+
+                <p>
+
+                    Email notification berhasil terintegrasi.
+
+                </p>
+
+                <button
+
+                    class="btn btn-info w-100"
+
+                    disabled>
+
+                    Connected
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Logout -->
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+
+                    🚪
+
+                </div>
+
+                <h4>
+
+                    Logout
+
+                </h4>
+
+                <p>
+
+                    Keluar dari aplikasi NetConnect.
+
+                </p>
+
+                <a href="/logout"
+
+                    class="btn btn-danger w-100">
+
+                    Logout
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Server Status -->
+
+    <div class="card border-0 shadow-lg mt-5">
+
+        <div class="card-body">
+
+            <h3 class="mb-4">
+
+                📊 Server Status
+
+            </h3>
+
+            <div class="row text-center">
+
+                <div class="col-md-3">
+
+                    <h5>Database</h5>
+
+                    <span class="badge bg-success">
+
+                        Online
+
+                    </span>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <h5>SMTP</h5>
+
+                    <span class="badge bg-success">
+
+                        Active
+
+                    </span>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <h5>TCP</h5>
+
+                    <span class="badge bg-success">
+
+                        Running
+
+                    </span>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <h5>UDP</h5>
+
+                    <span class="badge bg-success">
+
+                        Streaming
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

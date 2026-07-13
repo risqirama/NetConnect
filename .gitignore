@@ -1,0 +1,19 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.env
+venv/
+ENV/
+env/
+
+# Flask / SQLite local database
+instance/
+*.db
+
+# Uploads and temporary test files
+uploads/*
+!uploads/.gitkeep
+test_upload.txt
