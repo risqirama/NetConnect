@@ -1,72 +1,79 @@
 {% extends 'layout.html' %}
 
 {% block title %}
-Login
+Login - NetConnect
 {% endblock %}
 
 {% block content %}
 
 <div class="row justify-content-center">
 
-    <div class="col-lg-5">
+    <div class="col-lg-5 col-md-8">
 
-        <div class="card">
+        <div class="card shadow-lg border-0" style="border-radius: 20px;">
 
             <div class="card-body p-5">
 
-                <h2 class="fw-bold text-center mb-4">
-
-                    Welcome Back
-
-                </h2>
+                <!-- Header Icon & Title -->
+                <div class="text-center mb-4">
+                    <div class="d-inline-flex align-items-center justify-content-center mb-3" style="width: 70px; height: 70px; border-radius: 20px; background: linear-gradient(135deg, #3b82f6, #8b5cf6); font-size: 32px; box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);">
+                        🔑
+                    </div>
+                    <h2 class="fw-bold text-white mb-1">
+                        Welcome Back
+                    </h2>
+                    <p class="text-light small" style="opacity: 0.7;">
+                        Silakan masuk untuk mengakses dashboard NetConnect Anda.
+                    </p>
+                </div>
 
                 <form method="POST">
 
                     <div class="mb-3">
-
-                        <label>Email</label>
-
-                        <input
-                            type="email"
-                            class="form-control"
-                            name="email"
-                            required>
-
+                        <label class="form-label text-uppercase fw-bold" style="font-size: 11px; letter-spacing: 1px;">Email Address</label>
+                        <div class="input-group">
+                            <span class="input-group-text" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15); border-right: none; border-top-left-radius: 12px; border-bottom-left-radius: 12px; color: #cbd5e1;">
+                                <i class="bi bi-envelope"></i>
+                            </span>
+                            <input
+                                type="email"
+                                class="form-control"
+                                name="email"
+                                placeholder="nama@email.com"
+                                style="border-top-left-radius: 0 !important; border-bottom-left-radius: 0 !important;"
+                                required>
+                        </div>
                     </div>
 
                     <div class="mb-4">
-
-                        <label>Password</label>
-
-                        <input
-                            type="password"
-                            class="form-control"
-                            name="password"
-                            required>
-
+                        <label class="form-label text-uppercase fw-bold" style="font-size: 11px; letter-spacing: 1px;">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15); border-right: none; border-top-left-radius: 12px; border-bottom-left-radius: 12px; color: #cbd5e1;">
+                                <i class="bi bi-lock"></i>
+                            </span>
+                            <input
+                                type="password"
+                                class="form-control"
+                                name="password"
+                                placeholder="••••••••"
+                                style="border-top-left-radius: 0 !important; border-bottom-left-radius: 0 !important;"
+                                required>
+                        </div>
                     </div>
 
-                    <button
-                        class="btn btn-primary w-100">
-
-                        Login
-
+                    <button class="btn btn-primary w-100 py-3 fw-bold shadow-lg" style="border-radius: 12px; background: linear-gradient(135deg, #2563eb, #7c3aed); border: none; transition: all 0.3s ease;">
+                        <i class="bi bi-box-arrow-in-right me-2"></i> Login
                     </button>
 
                 </form>
 
-                <hr>
+                <hr class="my-4" style="border-color: rgba(255, 255, 255, 0.1);">
 
                 <div class="text-center">
-
-                    Belum punya akun?
-
-                    <a href="/register">
-
-                        Register
-
+                    <span class="text-light small" style="opacity: 0.7;">Belum punya akun?</span>
+                    <a href="/register" class="text-info fw-bold ms-1 text-decoration-none">
+                        Register Sekarang
                     </a>
-
                 </div>
 
             </div>
