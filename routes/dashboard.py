@@ -9,7 +9,16 @@ from flask_login import current_user
 
 from services.tcp_client import send_file
 
+import os
+
 dashboard = Blueprint("dashboard", __name__)
+
+# Folder tujuan video streaming
+UDP_VIDEO_FOLDER = os.path.join("udp", "videos")
+UDP_VIDEO_FILENAME = "demo.mp4"
+
+# Ekstensi video yang diperbolehkan
+ALLOWED_VIDEO_EXTENSIONS = {".mp4", ".avi", ".mov", ".mkv", ".webm"}
 
 
 @dashboard.route("/dashboard")
@@ -54,3 +63,48 @@ def upload():
     return render_template(
         "dashboard/upload.html"
     )
+
+
+@dashboard.route("/upload-video", methods=["POST"])
+@login_required
+def upload_video():
+    """
+    Route khusus untuk mengganti video UDP Streaming.
+    File yang diupload disimpan ke udp/videos/demo.mp4
+    sehingga refresh browser pada halaman /video langsung
+    memutar video baru.
+    """
+    if "video" not in request.files:
+        flash("Tidak ada file video.", "danger")
+        return redirect("/video")
+
+    video_file = request.files["video"]
+
+    if video_file.filename == "":
+        flash("Pilih file video terlebih dahulu.", "warning")
+        return redirect("/video")
+
+    # Validasi ekstensi file
+    ext = os.path.splitext(video_file.filename)[1].lower()
+    if ext not in ALLOWED_VIDEO_EXTENSIONS:
+        flash(
+            f"Format file tidak didukung ({ext}). "
+            f"Gunakan: {', '.join(ALLOWED_VIDEO_EXTENSIONS)}",
+            "danger"
+        )
+        return redirect("/video")
+
+    # Simpan file menimpa demo.mp4 yang lama
+    os.makedirs(UDP_VIDEO_FOLDER, exist_ok=True)
+    save_path = os.path.join(UDP_VIDEO_FOLDER, UDP_VIDEO_FILENAME)
+
+    try:
+        video_file.save(save_path)
+        flash(
+            "✅ Video berhasil diupload! Klik 'Refresh Stream' untuk memuat video baru.",
+            "success"
+        )
+    except Exception as e:
+        flash(f"Gagal menyimpan video: {str(e)}", "danger")
+
+    return redirect("/video")

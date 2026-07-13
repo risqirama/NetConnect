@@ -1,0 +1,130 @@
+{% extends 'layout.html' %}
+
+{% block title %}Verifikasi OTP - NetConnect{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-5">
+
+        <div class="card">
+
+            <div class="card-body p-5">
+
+                <!-- Icon & Title -->
+                <div class="text-center mb-4">
+
+                    <div style="
+                        width: 80px;
+                        height: 80px;
+                        border-radius: 50%;
+                        background: linear-gradient(135deg, #2563eb, #7c3aed);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        margin: 0 auto 20px;
+                        font-size: 36px;
+                    ">
+                        🔐
+                    </div>
+
+                    <h2 class="fw-bold text-white mb-2">
+                        Verifikasi Login 2FA
+                    </h2>
+
+                    <p class="text-light" style="opacity: 0.8;">
+                        Kami telah mengirimkan OTP 6 digit ke email Anda.
+                        Masukkan kode tersebut untuk masuk ke sistem.
+                    </p>
+
+                </div>
+
+                <!-- OTP Form -->
+                <form method="POST">
+
+                    <div class="mb-4">
+
+                        <label class="form-label text-uppercase fw-bold"
+                               style="letter-spacing: 1px; font-size: 13px;">
+                            Kode Verifikasi
+                        </label>
+
+                        <input
+                            type="text"
+                            name="otp_code"
+                            class="form-control text-center fw-bold"
+                            style="
+                                font-size: 28px;
+                                letter-spacing: 12px;
+                                padding: 16px;
+                            "
+                            placeholder="• • • • • •"
+                            maxlength="6"
+                            pattern="\d{6}"
+                            inputmode="numeric"
+                            autocomplete="one-time-code"
+                            autofocus
+                            required>
+
+                        <div class="text-center mt-2">
+                            <small style="color: #94a3b8;">
+                                <i class="bi bi-clock"></i>
+                                Kode berlaku selama <strong>5 menit</strong>
+                            </small>
+                        </div>
+
+                    </div>
+
+                    <button class="btn btn-primary w-100 btn-lg fw-bold">
+                        <i class="bi bi-shield-check"></i>
+                        Verifikasi &amp; Masuk Dashboard
+                    </button>
+
+                </form>
+
+                <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+
+                <div class="text-center">
+                    <small style="color: #94a3b8;">
+                        Salah email?
+                        <a href="/login" class="text-info fw-bold">
+                            Kembali ke Login
+                        </a>
+                    </small>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Tips Card -->
+        <div class="card mt-3" style="background: rgba(255,255,255,0.04);">
+
+            <div class="card-body p-3">
+
+                <div class="d-flex align-items-start gap-3">
+
+                    <span style="font-size: 22px;">💡</span>
+
+                    <div>
+                        <p class="mb-1 fw-bold" style="font-size: 14px;">
+                            Tidak menerima email?
+                        </p>
+                        <p class="mb-0" style="font-size: 13px; color: #94a3b8;">
+                            Periksa folder <strong>Spam / Junk</strong> di email Anda.
+                            Jika tidak ada, kembali ke login dan coba lagi.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

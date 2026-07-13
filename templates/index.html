@@ -1,0 +1,82 @@
+{% extends 'layout.html' %}
+
+{% block title %}NetConnect - Advanced Socket Programming Platform{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Hero Section -->
+    <div class="row align-items-center justify-content-center text-center py-5 mb-5">
+        <div class="col-lg-10">
+            <span class="badge bg-primary px-3 py-2 rounded-pill mb-3 text-uppercase fw-bold" style="letter-spacing: 2px; font-size: 12px; background: linear-gradient(135deg, #3b82f6, #8b5cf6) !important;">
+                🚀 Python Socket Server Active
+            </span>
+            <h1 class="display-3 fw-bold text-white mb-3" style="background: linear-gradient(to right, #ffffff, #93c5fd, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                Advanced Socket Programming
+            </h1>
+            <p class="lead text-light mx-auto mb-5" style="max-width: 800px; font-size: 1.25rem; opacity: 0.85; line-height: 1.8;">
+                Implementasi arsitektur jaringan berbasis klien-server. Sistem ini menggabungkan integrasi data dari protokol 
+                <strong class="text-primary">TCP Socket</strong> untuk transfer berkas andal dan kecepatan transmisi dari 
+                <strong class="text-purple" style="color: #c084fc;">UDP Socket</strong> untuk streaming video secara real-time.
+            </p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="/login" class="btn btn-primary btn-lg px-5 py-3 fw-bold shadow" style="border-radius: 12px; background: linear-gradient(135deg, #2563eb, #7c3aed); border: none; box-shadow: 0 10px 25px rgba(37, 99, 235, 0.4) !important;">
+                    <i class="bi bi-box-arrow-in-right me-2"></i> Masuk Dashboard
+                </a>
+                <a href="/register" class="btn btn-outline-light btn-lg px-5 py-3 fw-bold" style="border-radius: 12px; border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.05);">
+                    <i class="bi bi-person-plus-fill me-2"></i> Daftar Akun
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feature Grid Section -->
+    <div class="row g-4 justify-content-center">
+        <!-- Feature 1 -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 p-4" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08) !important; border-radius: 20px; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                <div class="mb-4" style="width: 60px; height: 60px; border-radius: 15px; background: rgba(59, 130, 246, 0.1); display: flex; align-items: center; justify-content: center; font-size: 28px;">
+                    🔑
+                </div>
+                <h4 class="fw-bold text-white mb-3">2FA OTP Verification</h4>
+                <p class="text-light mb-0" style="opacity: 0.75; font-size: 14px; line-height: 1.6;">
+                    Keamanan login ganda menggunakan One-Time Password (OTP) 6-digit yang dikirimkan via SMTP email untuk memvalidasi kepemilikan akun secara real-time.
+                </p>
+            </div>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 p-4" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08) !important; border-radius: 20px; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                <div class="mb-4" style="width: 60px; height: 60px; border-radius: 15px; background: rgba(168, 85, 247, 0.1); display: flex; align-items: center; justify-content: center; font-size: 28px;">
+                    📂
+                </div>
+                <h4 class="fw-bold text-white mb-3">TCP File Transfer</h4>
+                <p class="text-light mb-0" style="opacity: 0.75; font-size: 14px; line-height: 1.6;">
+                    Penyaluran berkas biner secara andal (reliable) melintasi socket TCP khusus (Port 5001) antara klien dan server dengan verifikasi ukuran file yang presisi.
+                </p>
+            </div>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 p-4" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08) !important; border-radius: 20px; transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                <div class="mb-4" style="width: 60px; height: 60px; border-radius: 15px; background: rgba(236, 72, 153, 0.1); display: flex; align-items: center; justify-content: center; font-size: 28px;">
+                    🎥
+                </div>
+                <h4 class="fw-bold text-white mb-3">UDP Video Streaming</h4>
+                <p class="text-light mb-0" style="opacity: 0.75; font-size: 14px; line-height: 1.6;">
+                    Penyiaran paket video real-time berkecepatan tinggi tanpa overhead koneksi menggunakan UDP socket (Port 5002) dan di-decode langsung di antarmuka web.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        border-color: rgba(255, 255, 255, 0.15) !important;
+    }
+</style>
+{% endblock %}

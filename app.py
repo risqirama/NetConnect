@@ -1,4 +1,4 @@
-from flask import Flask, redirect, url_for
+from flask import Flask, redirect, url_for, render_template
 from flask_login import current_user
 from config import Config
 
@@ -52,7 +52,7 @@ app.register_blueprint(video)
 def home():
     if current_user.is_authenticated:
         return redirect(url_for("dashboard.home"))
-    return redirect(url_for("auth.login"))
+    return render_template("index.html")
 
 
 if __name__ == "__main__":

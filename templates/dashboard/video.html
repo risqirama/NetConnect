@@ -153,12 +153,53 @@ UDP Live Streaming
 
     </div>
 
+    <!-- Upload Video Streaming -->
+
+    <div class="card shadow-lg border-0 mt-4">
+
+        <div class="card-body p-4">
+
+            <h5 class="mb-3">
+                <i class="bi bi-cloud-arrow-up-fill text-info"></i>
+                Ganti Video Streaming
+            </h5>
+
+            <p class="text-light small mb-3">
+                Upload file video baru untuk mengganti sumber streaming UDP.
+                Setelah upload berhasil, klik <strong>Refresh Stream</strong> di atas untuk memuat video baru.
+                <br>Format yang didukung: <code>.mp4, .avi, .mov, .mkv, .webm</code>
+            </p>
+
+            <form method="POST"
+                  action="/upload-video"
+                  enctype="multipart/form-data"
+                  class="d-flex gap-3 align-items-center flex-wrap">
+
+                <input
+                    type="file"
+                    name="video"
+                    class="form-control"
+                    accept=".mp4,.avi,.mov,.mkv,.webm"
+                    style="max-width: 400px;"
+                    required>
+
+                <button type="submit"
+                        class="btn btn-info fw-bold">
+                    <i class="bi bi-upload"></i>
+                    Upload Video
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
     <!-- Action -->
 
-    <div class="text-center mt-5">
+    <div class="text-center mt-4 mb-5">
 
         <a href="/video"
-
             class="btn btn-primary btn-lg me-3">
 
             <i class="bi bi-arrow-clockwise"></i>
@@ -181,4 +222,4 @@ UDP Live Streaming
 
 </div>
 
-{% endblock %}
+{% endblock %}
