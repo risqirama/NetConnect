@@ -1,189 +1,282 @@
 {% extends 'layout.html' %}
 
 {% block title %}
-TCP File Upload
+TCP File Upload - NetConnect
 {% endblock %}
 
 {% block content %}
 
-<div class="container-fluid">
+<style>
+    /* ==========================================================
+       TCP UPLOAD PREMIUM STYLES
+       ========================================================== */
+    .up-container {
+        padding: 1.5rem 0 3rem;
+        animation: upFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes upFadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .up-banner {
+        position: relative;
+        background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(6, 182, 212, 0.2)) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-radius: 24px !important;
+        overflow: hidden;
+        backdrop-filter: blur(20px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3) !important;
+    }
+
+    .up-banner::before {
+        content: '';
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(circle, rgba(59, 130, 246, 0.2) 0%, transparent 70%);
+        top: -100px;
+        right: -50px;
+        pointer-events: none;
+        filter: blur(50px);
+    }
+
+    .up-banner-title {
+        font-size: clamp(2rem, 4vw, 2.5rem);
+        font-weight: 800;
+        letter-spacing: -1px;
+    }
+
+    .up-banner-text {
+        font-size: 1.05rem;
+        color: rgba(255, 255, 255, 0.7);
+        max-width: 650px;
+        line-height: 1.7;
+    }
+
+    /* Upload Area Premium Box */
+    .up-card {
+        background: rgba(255, 255, 255, 0.03) !important;
+        border: 1px solid rgba(255, 255, 255, 0.06) !important;
+        border-radius: 24px !important;
+        padding: 40px !important;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25) !important;
+        position: relative;
+    }
+
+    .up-area-drop {
+        border: 2px dashed rgba(59, 130, 246, 0.3);
+        background: rgba(255, 255, 255, 0.01);
+        border-radius: 20px;
+        padding: 45px 30px;
+        text-align: center;
+        transition: all 0.3s ease;
+        position: relative;
+        cursor: pointer;
+    }
+
+    .up-area-drop:hover {
+        border-color: #3b82f6;
+        background: rgba(59, 130, 246, 0.04);
+        transform: scale(1.005);
+    }
+
+    .up-area-drop i {
+        color: #3b82f6;
+        text-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+        display: block;
+        margin-bottom: 15px;
+    }
+
+    .up-area-drop h3 {
+        font-weight: 700;
+        font-size: 1.4rem;
+        color: #fff;
+        margin-bottom: 8px;
+    }
+
+    .up-area-drop p {
+        font-size: 0.95rem;
+        color: rgba(255, 255, 255, 0.4);
+    }
+
+    .up-file-input {
+        width: 100%;
+        max-width: 450px;
+        margin: 25px auto 0;
+    }
+
+    /* Buttons */
+    .up-btn-submit {
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        box-shadow: 0 8px 24px rgba(37, 99, 235, 0.3);
+        border: none;
+        padding: 14px;
+        border-radius: 14px;
+        font-weight: 700;
+        font-size: 15px;
+        color: #fff;
+        transition: all 0.3s ease;
+    }
+
+    .up-btn-submit:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 36px rgba(37, 99, 235, 0.5);
+    }
+
+    .up-btn-back {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 14px;
+        border-radius: 14px;
+        font-weight: 700;
+        font-size: 15px;
+        color: #fff;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .up-btn-back:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.2);
+        color: #fff;
+    }
+
+    /* Connection Card */
+    .up-status-card {
+        background: rgba(255, 255, 255, 0.02) !important;
+        border: 1px solid rgba(255, 255, 255, 0.05) !important;
+        border-radius: 24px !important;
+    }
+
+    .up-status-title {
+        font-weight: 800;
+        font-size: 1.3rem;
+        letter-spacing: -0.5px;
+    }
+
+    .up-pill {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 18px 12px;
+        border-radius: 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .up-pill h6 {
+        font-size: 12px;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.4);
+        text-transform: uppercase;
+        margin: 0;
+    }
+
+    .up-pill-val {
+        font-size: 14px;
+        font-weight: 700;
+    }
+</style>
+
+<div class="container up-container">
 
     <!-- Header -->
-
-    <div class="card dashboard-banner shadow-lg border-0 mb-4">
-
+    <div class="card up-banner mb-5">
         <div class="card-body p-5">
-
             <div class="row align-items-center">
-
                 <div class="col-lg-8">
-
-                    <h1 class="fw-bold text-white">
-
+                    <h1 class="up-banner-title text-white mb-2">
                         📁 TCP File Upload
-
                     </h1>
-
-                    <p class="text-light mt-3">
-
-                        Upload file ke server menggunakan protokol TCP.
-                        Pilih file yang ingin dikirim, kemudian tekan tombol Upload.
-
+                    <p class="up-banner-text mt-3">
+                        Kirim file biner Anda secara aman melintasi koneksi TCP Socket stream.
+                        Pilih file yang ingin ditransmisikan, dan sistem akan mengirimkannya ke port server 5001.
                     </p>
-
                 </div>
-
-                <div class="col-lg-4 text-center">
-
-                    <i class="bi bi-cloud-arrow-up-fill display-1 text-white"></i>
-
+                <div class="col-lg-4 text-center d-none d-lg-block">
+                    <i class="bi bi-cloud-arrow-up-fill text-white"
+                        style="font-size: 90px; filter: drop-shadow(0 15px 30px rgba(37, 99, 235, 0.45));"></i>
                 </div>
-
             </div>
-
         </div>
-
     </div>
 
     <!-- Upload Card -->
-
-    <div class="row justify-content-center">
-
+    <div class="row justify-content-center mb-5">
         <div class="col-lg-8">
+            <div class="card up-card">
+                <form method="POST" enctype="multipart/form-data">
 
-            <div class="feature-card">
+                    <div class="up-area-drop mb-4" onclick="document.getElementById('fileInput').click()">
+                        <i class="bi bi-file-earmark-arrow-up-fill" style="font-size: 64px;"></i>
+                        <h3>Pilih Berkas Anda</h3>
+                        <p>Klik di sini untuk menjelajahi file lokal Anda</p>
 
-                <form method="POST"
-                      enctype="multipart/form-data">
-
-                    <div class="upload-area mb-4">
-
-                        <i class="bi bi-file-earmark-arrow-up display-1 text-info"></i>
-
-                        <h3 class="mt-3">
-
-                            Pilih File
-
-                        </h3>
-
-                        <p>
-
-                            Klik tombol di bawah untuk memilih file.
-
-                        </p>
-
-                        <input
-
-                            type="file"
-
-                            name="file"
-
-                            class="form-control mt-4"
-
-                            required>
-
+                        <input type="file" name="file" id="fileInput" class="form-control up-file-input"
+                            onclick="event.stopPropagation()" required>
                     </div>
 
                     <div class="d-grid gap-3">
-
-                        <button
-
-                            class="btn btn-primary btn-lg">
-
-                            <i class="bi bi-upload"></i>
-
-                            Upload File
-
+                        <button type="submit" class="btn up-btn-submit">
+                            <i class="bi bi-cloud-check-fill me-2"></i> Upload File (TCP)
                         </button>
 
-                        <a href="/dashboard"
-
-                           class="btn btn-outline-light btn-lg">
-
-                            <i class="bi bi-arrow-left"></i>
-
-                            Kembali ke Dashboard
-
+                        <a href="/dashboard" class="up-btn-back">
+                            <i class="bi bi-arrow-left"></i> Kembali ke Dashboard
                         </a>
-
                     </div>
 
                 </form>
-
             </div>
-
         </div>
-
     </div>
 
-    <!-- Status -->
-
-    <div class="card border-0 shadow-lg mt-5">
-
-        <div class="card-body">
-
-            <h3>
-
-                📡 TCP Connection Status
-
+    <!-- Connection Status -->
+    <div class="card up-status-card">
+        <div class="card-body p-4">
+            <h3 class="up-status-title text-white mb-4">
+                📡 TCP Socket Info
             </h3>
+            <div class="row g-3 text-center">
 
-            <hr>
-
-            <div class="row text-center">
-
-                <div class="col-md-4">
-
-                    <h5>
-
-                        Protocol
-
-                    </h5>
-
-                    <span class="badge bg-primary">
-
-                        TCP
-
-                    </span>
-
+                <div class="col-4">
+                    <div class="up-pill">
+                        <h6>Socket Protocol</h6>
+                        <span class="up-pill-val text-primary">TCP</span>
+                    </div>
                 </div>
 
-                <div class="col-md-4">
-
-                    <h5>
-
-                        Host
-
-                    </h5>
-
-                    <span class="badge bg-success">
-
-                        127.0.0.1
-
-                    </span>
-
+                <div class="col-4">
+                    <div class="up-pill">
+                        <h6>Local Host</h6>
+                        <span class="up-pill-val text-info">127.0.0.1</span>
+                    </div>
                 </div>
 
-                <div class="col-md-4">
-
-                    <h5>
-
-                        Status
-
-                    </h5>
-
-                    <span class="badge bg-success">
-
-                        Connected
-
-                    </span>
-
+                <div class="col-4">
+                    <div class="up-pill">
+                        <h6>TCP Port</h6>
+                        <span class="up-pill-val text-warning">5001</span>
+                    </div>
                 </div>
 
             </div>
-
         </div>
-
     </div>
 
 </div>

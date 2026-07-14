@@ -79,3 +79,32 @@ NetConnect System
     except Exception as e:
         print(f"SMTP Error (OTP): {e}")
         return False
+
+
+# ============================================================
+# Kirim link reset password ke email user
+# ============================================================
+def send_reset_password_email(user, reset_url):
+    try:
+        subject = "NetConnect - Reset Password Anda"
+        body = f"""
+Halo {user.fullname},
+
+Kami menerima permintaan untuk mereset password akun NetConnect Anda.
+
+Klik link berikut untuk membuat password baru:
+
+    {reset_url}
+
+Link ini hanya berlaku selama 30 menit.
+Jika Anda tidak meminta reset password, abaikan email ini.
+
+Terima kasih.
+NetConnect System
+"""
+        msg = Message(subject=subject, recipients=[user.email], body=body)
+        mail.send(msg)
+        return True
+    except Exception as e:
+        print(f"SMTP Error (reset password): {e}")
+        return False

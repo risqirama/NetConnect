@@ -23,6 +23,9 @@
     <link href="{{ url_for('static', filename='css/style.css') }}"
           rel="stylesheet">
 
+    <!-- SweetAlert2 for premium popup dialogs -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
 </head>
 
 <body>
@@ -68,9 +71,9 @@
                     </a>
                 </li>
                 <li class="nav-item me-3">
-                    <span class="navbar-text text-info fw-bold">
+                    <a class="nav-link text-info fw-bold d-flex align-items-center gap-2" href="/profile" title="Buka Profil Saya">
                         <i class="bi bi-person-circle"></i> {{ current_user.fullname }}
-                    </span>
+                    </a>
                 </li>
                 <li class="nav-item">
                     <a href="/logout" class="btn btn-danger">
@@ -129,6 +132,22 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 
 <script>
+// ── FIX: Blank page saat tekan tombol Back browser ──────────────────────────
+// Ketika halaman dipulihkan dari bfcache (back-forward cache), class
+// fade-out yang ditambahkan sebelum navigasi masih menempel sehingga
+// konten tidak terlihat. Event pageshow dengan persisted=true menandakan
+// halaman datang dari cache, bukan dari server.
+window.addEventListener("pageshow", (e) => {
+    const container = document.querySelector(".page-animate");
+    if (!container) return;
+    if (e.persisted) {
+        // Hapus kelas fade-out dan pastikan halaman langsung terlihat
+        container.classList.remove("fade-out");
+        container.style.opacity = "1";
+        container.style.transform = "none";
+    }
+});
+
 document.addEventListener("DOMContentLoaded", () => {
     const container = document.querySelector(".page-animate");
     if (!container) return;
@@ -152,11 +171,41 @@ document.addEventListener("DOMContentLoaded", () => {
                     container.classList.add("fade-out");
                     setTimeout(() => {
                         window.location.href = href;
-                    }, 220); // Sedikit di bawah durasi CSS fade-out untuk kecepatan responsif
+                    }, 220);
                 }
             });
         }
     });
+
+    // Menangani konfirmasi logout menggunakan SweetAlert2
+    const logoutBtn = document.querySelector('a[href="/logout"]');
+    if (logoutBtn) {
+        logoutBtn.addEventListener("click", e => {
+            e.preventDefault();
+            Swal.fire({
+                title: 'Konfirmasi Logout',
+                text: "Apakah Anda yakin ingin keluar dari sistem NetConnect?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#ef4444', // Red color
+                cancelButtonColor: 'rgba(255, 255, 255, 0.1)',
+                confirmButtonText: 'Ya, Logout',
+                cancelButtonText: 'Batal',
+                background: '#0b1329', // Matching dark theme background
+                color: '#ffffff',
+                customClass: {
+                    popup: 'border border-secondary-subtle rounded-4 shadow-lg'
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    container.classList.add("fade-out");
+                    setTimeout(() => {
+                        window.location.href = "/logout";
+                    }, 220);
+                }
+            });
+        });
+    }
 });
 </script>
 

@@ -5,6 +5,7 @@ import struct
 import time
 import threading
 import os
+import numpy as np
 
 HOST = "127.0.0.1"
 PORT = 5002
@@ -62,7 +63,8 @@ def open_video():
     """
     # Baca ulang VIDEO_PATH dari env setiap kali (supaya fleksibel)
     path = os.getenv("VIDEO_PATH", VIDEO_PATH)
-    cap  = cv2.VideoCapture(path)
+    # Gunakan cv2.CAP_FFMPEG secara eksplisit untuk mencegah error NAL unit decoder di Windows
+    cap  = cv2.VideoCapture(path, cv2.CAP_FFMPEG)
 
     fps = cap.get(cv2.CAP_PROP_FPS)
     if not fps or fps <= 0:
@@ -115,13 +117,40 @@ def main():
                 continue
 
             ret, frame = cap.read()
-            if not ret:
-                # Video habis → ulangi dari awal
+            if not ret or frame is None:
+                # Video habis atau error -> ulangi dari awal
                 cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
-                continue
+                time.sleep(0.05)  # Beri jeda agar tidak membuat CPU 100% jika video corrupt
+                
+                # Coba baca sekali lagi
+                ret, frame = cap.read()
+                if not ret or frame is None:
+                    # Jika masih gagal membaca, buat frame kosong sebagai fallback
+                    frame = np.zeros((360, 640, 3), dtype=np.uint8)
+                    cv2.putText(
+                        frame,
+                        "VIDEO DECODE ERROR",
+                        (170, 180),
+                        cv2.FONT_HERSHEY_SIMPLEX,
+                        0.7,
+                        (0, 0, 255),
+                        2,
+                        cv2.LINE_AA
+                    )
+                    cv2.putText(
+                        frame,
+                        "Sebab: file video tidak valid/corrupt",
+                        (140, 220),
+                        cv2.FONT_HERSHEY_SIMPLEX,
+                        0.5,
+                        (200, 200, 200),
+                        1,
+                        cv2.LINE_AA
+                    )
 
             # Resize agar paket UDP tidak melampaui batas 65 KB
-            frame = cv2.resize(frame, (640, 360))
+            if frame is not None:
+                frame = cv2.resize(frame, (640, 360))
 
             # Kompres ke JPEG
             success, encoded = cv2.imencode(

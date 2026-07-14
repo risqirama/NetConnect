@@ -1,281 +1,297 @@
 {% extends 'layout.html' %}
 
 {% block title %}
-Dashboard
+Dashboard - NetConnect
 {% endblock %}
 
 {% block content %}
 
-<div class="container-fluid">
+<!-- Custom Styles Scoped to Dashboard to keep it extremely clean and perfectly aligned -->
+<style>
+    /* Welcome Banner Premium Glassmorphism */
+    .premium-banner {
+        background: linear-gradient(135deg, rgba(37, 99, 235, 0.15), rgba(124, 58, 237, 0.15)) !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        border-radius: 20px !important;
+        backdrop-filter: blur(15px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2) !important;
+    }
 
-    <!-- Welcome Banner -->
-    <div class="card border-0 shadow-lg mb-4 dashboard-banner">
+    /* Elegant feature card design */
+    .premium-feature-card {
+        background: rgba(255, 255, 255, 0.03) !important;
+        border: 1px solid rgba(255, 255, 255, 0.06) !important;
+        border-radius: 20px !important;
+        padding: 30px 24px;
+        height: 100%;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
 
-        <div class="card-body p-5">
+    .premium-feature-card:hover {
+        transform: translateY(-5px);
+        background: rgba(255, 255, 255, 0.06) !important;
+        border-color: var(--accent-color) !important;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3), 0 0 15px rgba(var(--accent-rgb), 0.1) !important;
+    }
 
-            <div class="row align-items-center">
+    /* Icon badge with neon light bg */
+    .premium-icon-badge {
+        width: 58px;
+        height: 58px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 26px;
+        margin-bottom: 20px;
+        background: var(--icon-bg);
+        transition: transform 0.3s ease;
+    }
 
-                <div class="col-lg-8">
+    .premium-feature-card:hover .premium-icon-badge {
+        transform: scale(1.08) rotate(3deg);
+    }
 
-                    <h1 class="fw-bold text-white">
+    .premium-feature-card h4 {
+        font-weight: 700;
+        font-size: 1.2rem;
+        color: #fff;
+        margin-bottom: 10px;
+    }
 
-                        👋 Welcome Back,
+    .premium-feature-card p {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.55);
+        line-height: 1.6;
+        margin-bottom: 24px;
+        flex-grow: 1;
+    }
 
-                        <span class="text-info">
+    /* Modern action buttons inside cards */
+    .premium-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 11px 18px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 13.5px;
+        text-decoration: none;
+        border: none;
+        width: 100%;
+        color: #fff;
+        transition: all 0.25s ease;
+    }
 
-                            {{ user.fullname }}
+    .btn-glow-blue {
+        background: linear-gradient(135deg, #2563eb, #3b82f6);
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+    .btn-glow-blue:hover {
+        background: linear-gradient(135deg, #1d4ed8, #2563eb);
+        box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+    }
 
-                        </span>
+    .btn-glow-green {
+        background: linear-gradient(135deg, #059669, #10b981);
+        box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+    }
+    .btn-glow-green:hover {
+        background: linear-gradient(135deg, #047857, #059669);
+        box-shadow: 0 8px 20px rgba(5, 150, 105, 0.4);
+    }
 
-                    </h1>
+    .btn-premium-disabled {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: rgba(255, 255, 255, 0.35);
+        cursor: not-allowed;
+    }
 
-                    <p class="text-light mt-3">
+    /* Infrastructure status layout */
+    .status-panel-card {
+        background: rgba(255, 255, 255, 0.02) !important;
+        border: 1px solid rgba(255, 255, 255, 0.05) !important;
+        border-radius: 20px !important;
+    }
 
-                        Selamat datang di <b>NetConnect</b>.
-                        Sistem Client-Server berbasis Flask yang
-                        mengimplementasikan Login Authentication,
-                        SMTP Email, TCP File Transfer, dan UDP Video Streaming.
+    .status-indicator-pill {
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        padding: 16px;
+        border-radius: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        transition: all 0.25s ease;
+    }
 
-                    </p>
+    .status-indicator-pill:hover {
+        background: rgba(255, 255, 255, 0.04);
+    }
 
-                </div>
+    .status-dot-pulse {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #10b981;
+        box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+        display: inline-block;
+        animation: pulseAnimation 1.6s infinite;
+    }
 
-                <div class="col-lg-4 text-center">
+    @keyframes pulseAnimation {
+        0% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.4); opacity: 0.4; }
+        100% { transform: scale(1); opacity: 1; }
+    }
 
-                    <img
+    .status-indicator-pill h6 {
+        font-size: 12px;
+        font-weight: 600;
+        color: rgba(255,255,255,0.4);
+        text-transform: uppercase;
+        margin: 0;
+        letter-spacing: 0.5px;
+    }
 
-                    src="https://cdn-icons-png.flaticon.com/512/2885/2885417.png"
+    .status-indicator-pill span.val {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: #10b981;
+    }
+</style>
 
-                    width="180">
-
-                </div>
-
+<!-- Welcome Banner (Uses Bootstrap Layout for perfect grid structure alignment) -->
+<div class="card premium-banner mb-4">
+    <div class="card-body p-4 p-md-5">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <span class="badge mb-3 bg-primary bg-opacity-25 text-info border border-info border-opacity-25" style="font-size: 11px;">
+                    <i class="bi bi-shield-lock-fill me-1"></i> 2FA OTP Protected
+                </span>
+                <h1 class="fw-bold text-white mb-2" style="font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -0.5px;">
+                    Welcome back, <span style="color: #60a5fa;">{{ user.fullname }}</span>
+                </h1>
+                <p class="text-light opacity-75 mb-0" style="font-size: 0.95rem; line-height: 1.6; max-width: 680px;">
+                    Selamat datang di dashboard kontrol <b>NetConnect</b>. Kelola pengiriman file melalui socket TCP serta live streaming multimedia dengan socket UDP secara andal.
+                </p>
             </div>
-
+            <div class="col-md-4 text-center d-none d-md-block">
+                <i class="bi bi-cpu text-info" style="font-size: 80px; filter: drop-shadow(0 10px 20px rgba(59, 130, 246, 0.3));"></i>
+            </div>
         </div>
-
     </div>
+</div>
 
-    <!-- Feature Cards -->
+<!-- 3-Column Feature Cards Grid -->
+<div class="row g-4 mb-4">
 
-    <div class="row g-4">
-
-        <!-- Upload -->
-
-        <div class="col-md-6 col-xl-3">
-
-            <div class="feature-card">
-
-                <div class="feature-icon">
-
+    <!-- TCP Upload Card -->
+    <div class="col-lg-4">
+        <div class="card premium-feature-card" style="--accent-color: #3b82f6; --accent-rgb: 59, 130, 246;">
+            <div>
+                <div class="premium-icon-badge" style="--icon-bg: rgba(59, 130, 246, 0.1); color: #3b82f6;">
                     📁
-
                 </div>
-
-                <h4>
-
-                    TCP Upload
-
-                </h4>
-
-                <p>
-
-                    Upload file melalui Socket TCP secara realtime.
-
-                </p>
-
-                <a href="/upload"
-
-                    class="btn btn-primary w-100">
-
-                    Open
-
-                </a>
-
+                <h4>TCP File Upload</h4>
+                <p>Kirim berkas biner secara andal (reliable) ke server melintasi koneksi khusus Socket TCP Port 5001.</p>
             </div>
-
+            <a href="/upload" class="premium-btn btn-glow-blue">
+                <i class="bi bi-cloud-upload-fill"></i> Upload File
+            </a>
         </div>
+    </div>
 
-        <!-- UDP -->
-
-        <div class="col-md-6 col-xl-3">
-
-            <div class="feature-card">
-
-                <div class="feature-icon">
-
+    <!-- UDP Streaming Card -->
+    <div class="col-lg-4">
+        <div class="card premium-feature-card" style="--accent-color: #10b981; --accent-rgb: 16, 185, 129;">
+            <div>
+                <div class="premium-icon-badge" style="--icon-bg: rgba(16, 185, 129, 0.1); color: #10b981;">
                     🎥
-
                 </div>
-
-                <h4>
-
-                    UDP Streaming
-
-                </h4>
-
-                <p>
-
-                    Live video streaming menggunakan UDP Socket.
-
-                </p>
-
-                <a href="/video"
-
-                    class="btn btn-success w-100">
-
-                    Open
-
-                </a>
-
+                <h4>UDP Streaming</h4>
+                <p>Monitoring siaran video multimedia real-time berlatensi ultra rendah via Socket UDP Port 5002.</p>
             </div>
-
+            <a href="/video" class="premium-btn btn-glow-green">
+                <i class="bi bi-play-circle-fill"></i> Mulai Streaming
+            </a>
         </div>
+    </div>
 
-        <!-- SMTP -->
-
-        <div class="col-md-6 col-xl-3">
-
-            <div class="feature-card">
-
-                <div class="feature-icon">
-
+    <!-- SMTP Gateway Status Card -->
+    <div class="col-lg-4">
+        <div class="card premium-feature-card" style="--accent-color: #818cf8; --accent-rgb: 129, 140, 248;">
+            <div>
+                <div class="premium-icon-badge" style="--icon-bg: rgba(129, 140, 248, 0.1); color: #818cf8;">
                     📧
-
                 </div>
-
-                <h4>
-
-                    SMTP Mail
-
-                </h4>
-
-                <p>
-
-                    Email notification berhasil terintegrasi.
-
-                </p>
-
-                <button
-
-                    class="btn btn-info w-100"
-
-                    disabled>
-
-                    Connected
-
-                </button>
-
+                <h4>SMTP Mailer</h4>
+                <p>Notifikasi sistem dan pengiriman kode verifikasi OTP 2FA berjalan lancar menggunakan SMTP server.</p>
             </div>
-
+            <button class="premium-btn btn-premium-disabled" disabled>
+                <i class="bi bi-patch-check-fill"></i> Gateway Connected
+            </button>
         </div>
-
-        <!-- Logout -->
-
-        <div class="col-md-6 col-xl-3">
-
-            <div class="feature-card">
-
-                <div class="feature-icon">
-
-                    🚪
-
-                </div>
-
-                <h4>
-
-                    Logout
-
-                </h4>
-
-                <p>
-
-                    Keluar dari aplikasi NetConnect.
-
-                </p>
-
-                <a href="/logout"
-
-                    class="btn btn-danger w-100">
-
-                    Logout
-
-                </a>
-
-            </div>
-
-        </div>
-
     </div>
 
-    <!-- Server Status -->
+</div>
 
-    <div class="card border-0 shadow-lg mt-5">
-
-        <div class="card-body">
-
-            <h3 class="mb-4">
-
-                📊 Server Status
-
-            </h3>
-
-            <div class="row text-center">
-
-                <div class="col-md-3">
-
-                    <h5>Database</h5>
-
-                    <span class="badge bg-success">
-
-                        Online
-
-                    </span>
-
+<!-- Realtime Status Infrastructure Panel -->
+<div class="card status-panel-card">
+    <div class="card-body p-4">
+        <h5 class="fw-bold text-white mb-3" style="font-size: 1.1rem; letter-spacing: -0.3px;">
+            📊 Live System status
+        </h5>
+        
+        <div class="row g-3">
+            
+            <div class="col-sm-6 col-md-3">
+                <div class="status-indicator-pill">
+                    <h6>Database</h6>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="status-dot-pulse"></span>
+                        <span class="val">Online</span>
+                    </div>
                 </div>
+            </div>
 
-                <div class="col-md-3">
-
-                    <h5>SMTP</h5>
-
-                    <span class="badge bg-success">
-
-                        Active
-
-                    </span>
-
+            <div class="col-sm-6 col-md-3">
+                <div class="status-indicator-pill">
+                    <h6>SMTP Gate</h6>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="status-dot-pulse"></span>
+                        <span class="val">Active</span>
+                    </div>
                 </div>
+            </div>
 
-                <div class="col-md-3">
-
-                    <h5>TCP</h5>
-
-                    <span class="badge bg-success">
-
-                        Running
-
-                    </span>
-
+            <div class="col-sm-6 col-md-3">
+                <div class="status-indicator-pill">
+                    <h6>TCP Port 5001</h6>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="status-dot-pulse"></span>
+                        <span class="val">Listening</span>
+                    </div>
                 </div>
+            </div>
 
-                <div class="col-md-3">
-
-                    <h5>UDP</h5>
-
-                    <span class="badge bg-success">
-
-                        Streaming
-
-                    </span>
-
+            <div class="col-sm-6 col-md-3">
+                <div class="status-indicator-pill">
+                    <h6>UDP Port 5002</h6>
+                    <div class="d-flex align-items-center gap-2">
+                        <span class="status-dot-pulse"></span>
+                        <span class="val">Ready</span>
+                    </div>
                 </div>
-
             </div>
 
         </div>
-
     </div>
-
 </div>
 
 {% endblock %}

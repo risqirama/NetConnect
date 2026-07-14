@@ -16,6 +16,10 @@ from models.user import User
 from models.user import db
 
 from services.email_service import send_otp_email
+from services.email_service import send_reset_password_email
+
+from itsdangerous import URLSafeTimedSerializer, SignatureExpired, BadSignature
+from flask import current_app
 
 import random
 import time
@@ -175,6 +179,75 @@ def verify():
 
 
 # =====================================
+# FORGOT PASSWORD → Kirim link reset
+# =====================================
+
+@auth.route("/forgot-password", methods=["GET", "POST"])
+def forgot_password():
+    if request.method == "POST":
+        email = request.form["email"].strip().lower()
+        user  = User.query.filter_by(email=email).first()
+
+        # Selalu tampilkan pesan sukses (tidak bocorkan apakah email terdaftar)
+        if user:
+            s         = URLSafeTimedSerializer(current_app.config["SECRET_KEY"])
+            token     = s.dumps(user.email, salt="reset-password-salt")
+            reset_url = url_for("auth.reset_password", token=token, _external=True)
+            send_reset_password_email(user, reset_url)
+
+        flash(
+            "Jika email Anda terdaftar, link reset password telah dikirim. "
+            "Periksa inbox / spam Anda.",
+            "info"
+        )
+        return redirect("/forgot-password")
+
+    return render_template("auth/forgot_password.html")
+
+
+# =====================================
+# RESET PASSWORD → Set password baru
+# =====================================
+
+@auth.route("/reset-password/<token>", methods=["GET", "POST"])
+def reset_password(token):
+    s = URLSafeTimedSerializer(current_app.config["SECRET_KEY"])
+    try:
+        email = s.loads(token, salt="reset-password-salt", max_age=1800)  # 30 menit
+    except SignatureExpired:
+        flash("Link reset password sudah kadaluarsa. Silakan minta ulang.", "danger")
+        return redirect("/forgot-password")
+    except BadSignature:
+        flash("Link reset password tidak valid.", "danger")
+        return redirect("/forgot-password")
+
+    user = User.query.filter_by(email=email).first()
+    if not user:
+        flash("Akun tidak ditemukan.", "danger")
+        return redirect("/forgot-password")
+
+    if request.method == "POST":
+        new_password     = request.form["password"]
+        confirm_password = request.form["confirm_password"]
+
+        if new_password != confirm_password:
+            flash("Password tidak cocok. Coba lagi.", "danger")
+            return render_template("auth/reset_password.html", token=token)
+
+        if len(new_password) < 6:
+            flash("Password minimal 6 karakter.", "danger")
+            return render_template("auth/reset_password.html", token=token)
+
+        user.password = generate_password_hash(new_password)
+        db.session.commit()
+
+        flash("Password berhasil direset. Silakan login dengan password baru Anda.", "success")
+        return redirect("/login")
+
+    return render_template("auth/reset_password.html", token=token)
+
+
+# =====================================
 # LOGOUT
 # =====================================
 
@@ -190,4 +263,4 @@ def logout():
 
     flash("Berhasil logout.", "info")
 
-    return redirect("/login")
+    return redirect("/")

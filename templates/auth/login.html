@@ -1,87 +1,613 @@
 {% extends 'layout.html' %}
 
-{% block title %}
-Login - NetConnect
-{% endblock %}
+{% block title %}Login - NetConnect{% endblock %}
 
 {% block content %}
 
-<div class="row justify-content-center">
+<!-- Override container padding to allow full-width layout -->
+<style>
+    /* Scoped to this page only */
+    .page-animate {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+    }
 
-    <div class="col-lg-5 col-md-8">
+    /* =============================================
+       AUTH PAGE — Shared Styles
+    ============================================= */
+    .auth-wrapper {
+        display: flex;
+        min-height: calc(100vh - 70px);
+        gap: 0;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        animation: authEnter 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
 
-        <div class="card shadow-lg border-0" style="border-radius: 20px;">
+    @keyframes authEnter {
+        from {
+            opacity: 0;
+            transform: translateY(30px) scale(0.97);
+        }
 
-            <div class="card-body p-5">
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
 
-                <!-- Header Icon & Title -->
-                <div class="text-center mb-4">
-                    <div class="d-inline-flex align-items-center justify-content-center mb-3" style="width: 70px; height: 70px; border-radius: 20px; background: linear-gradient(135deg, #3b82f6, #8b5cf6); font-size: 32px; box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);">
-                        🔑
-                    </div>
-                    <h2 class="fw-bold text-white mb-1">
-                        Welcome Back
-                    </h2>
-                    <p class="text-light small" style="opacity: 0.7;">
-                        Silakan masuk untuk mengakses dashboard NetConnect Anda.
-                    </p>
-                </div>
+    /* ---- Left Branding Panel ---- */
+    .auth-left {
+        flex: 1;
+        position: relative;
+        padding: 50px 48px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        background: linear-gradient(160deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+        overflow: hidden;
+    }
 
-                <form method="POST">
+    #particleCanvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+    }
 
-                    <div class="mb-3">
-                        <label class="form-label text-uppercase fw-bold" style="font-size: 11px; letter-spacing: 1px;">Email Address</label>
-                        <div class="input-group">
-                            <span class="input-group-text" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15); border-right: none; border-top-left-radius: 12px; border-bottom-left-radius: 12px; color: #cbd5e1;">
-                                <i class="bi bi-envelope"></i>
-                            </span>
-                            <input
-                                type="email"
-                                class="form-control"
-                                name="email"
-                                placeholder="nama@email.com"
-                                style="border-top-left-radius: 0 !important; border-bottom-left-radius: 0 !important;"
-                                required>
-                        </div>
-                    </div>
+    .auth-left-content {
+        position: relative;
+        z-index: 1;
+    }
 
-                    <div class="mb-4">
-                        <label class="form-label text-uppercase fw-bold" style="font-size: 11px; letter-spacing: 1px;">Password</label>
-                        <div class="input-group">
-                            <span class="input-group-text" style="background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.15); border-right: none; border-top-left-radius: 12px; border-bottom-left-radius: 12px; color: #cbd5e1;">
-                                <i class="bi bi-lock"></i>
-                            </span>
-                            <input
-                                type="password"
-                                class="form-control"
-                                name="password"
-                                placeholder="••••••••"
-                                style="border-top-left-radius: 0 !important; border-bottom-left-radius: 0 !important;"
-                                required>
-                        </div>
-                    </div>
+    .brand-logo-wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 60px;
+    }
 
-                    <button class="btn btn-primary w-100 py-3 fw-bold shadow-lg" style="border-radius: 12px; background: linear-gradient(135deg, #2563eb, #7c3aed); border: none; transition: all 0.3s ease;">
-                        <i class="bi bi-box-arrow-in-right me-2"></i> Login
-                    </button>
+    .brand-logo-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+    }
 
-                </form>
+    .brand-name {
+        font-size: 22px;
+        font-weight: 800;
+        color: #fff;
+        letter-spacing: -0.5px;
+    }
 
-                <hr class="my-4" style="border-color: rgba(255, 255, 255, 0.1);">
+    .auth-left-headline {
+        font-size: 2.8rem;
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -1px;
+        background: linear-gradient(135deg, #ffffff, #93c5fd, #c084fc);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 20px;
+    }
 
-                <div class="text-center">
-                    <span class="text-light small" style="opacity: 0.7;">Belum punya akun?</span>
-                    <a href="/register" class="text-info fw-bold ms-1 text-decoration-none">
-                        Register Sekarang
-                    </a>
-                </div>
+    .auth-left-desc {
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 15px;
+        line-height: 1.75;
+        max-width: 340px;
+    }
 
+    .auth-left-features {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 48px;
+    }
+
+    .auth-feature-pill {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        padding: 12px 16px;
+        transition: all 0.3s ease;
+    }
+
+    .auth-feature-pill:hover {
+        background: rgba(255, 255, 255, 0.07);
+        border-color: rgba(255, 255, 255, 0.14);
+        transform: translateX(6px);
+    }
+
+    .auth-feature-pill .pill-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        flex-shrink: 0;
+    }
+
+    .auth-feature-pill .pill-text {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.7);
+        font-weight: 500;
+    }
+
+    .auth-left-footer {
+        color: rgba(255, 255, 255, 0.25);
+        font-size: 12px;
+        margin-top: 32px;
+    }
+
+    /* ---- Right Form Panel ---- */
+    .auth-right {
+        flex: 0 0 440px;
+        background: rgba(10, 16, 35, 0.85);
+        backdrop-filter: blur(30px);
+        padding: 52px 44px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border-left: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .auth-form-header {
+        text-align: center;
+        margin-bottom: 36px;
+    }
+
+    .auth-icon-badge {
+        width: 66px;
+        height: 66px;
+        border-radius: 20px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        margin-bottom: 18px;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        box-shadow: 0 12px 30px rgba(37, 99, 235, 0.35);
+        animation: iconFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes iconFloat {
+
+        0%,
+        100% {
+            transform: translateY(0) rotate(-2deg);
+        }
+
+        50% {
+            transform: translateY(-6px) rotate(2deg);
+        }
+    }
+
+    .auth-title {
+        font-size: 26px;
+        font-weight: 800;
+        color: #fff;
+        margin-bottom: 6px;
+        letter-spacing: -0.5px;
+    }
+
+    .auth-subtitle {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* Fields */
+    .auth-field-wrap {
+        margin-bottom: 18px;
+        opacity: 0;
+        animation: fieldSlideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .auth-field-wrap:nth-child(1) {
+        animation-delay: 0.35s;
+    }
+
+    .auth-field-wrap:nth-child(2) {
+        animation-delay: 0.5s;
+    }
+
+    .auth-field-wrap:nth-child(3) {
+        animation-delay: 0.65s;
+    }
+
+    @keyframes fieldSlideIn {
+        from {
+            opacity: 0;
+            transform: translateX(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    .auth-field-label {
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.5);
+        margin-bottom: 8px;
+        display: block;
+    }
+
+    .auth-input-wrap {
+        position: relative;
+    }
+
+    .auth-input-icon {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: rgba(255, 255, 255, 0.3);
+        font-size: 16px;
+        z-index: 2;
+        transition: color 0.3s;
+    }
+
+    .auth-input {
+        width: 100%;
+        background: rgba(255, 255, 255, 0.04) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-radius: 14px !important;
+        padding: 13px 16px 13px 42px !important;
+        color: #fff !important;
+        font-size: 14px;
+        transition: all 0.3s ease !important;
+        outline: none !important;
+    }
+
+    .auth-input::placeholder {
+        color: rgba(255, 255, 255, 0.2) !important;
+    }
+
+    .auth-input:focus {
+        background: rgba(255, 255, 255, 0.07) !important;
+        border-color: #3b82f6 !important;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15), 0 0 20px rgba(59, 130, 246, 0.1) !important;
+    }
+
+    .auth-input:focus+.auth-input-icon,
+    .auth-input-icon.active {
+        color: #60a5fa;
+    }
+
+    /* Fix: icon inside wrapper, so we need sibling selector differently */
+    .auth-input-wrap:focus-within .auth-input-icon {
+        color: #60a5fa;
+    }
+
+    .auth-eye-btn {
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: rgba(255, 255, 255, 0.3);
+        font-size: 17px;
+        cursor: pointer;
+        padding: 0;
+        z-index: 2;
+        transition: color 0.3s;
+    }
+
+    .auth-eye-btn:hover {
+        color: rgba(255, 255, 255, 0.7);
+    }
+
+    .auth-input.has-eye {
+        padding-right: 44px !important;
+    }
+
+    /* Submit Button */
+    .auth-submit-btn {
+        width: 100%;
+        padding: 14px;
+        border-radius: 14px;
+        border: none;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        margin-top: 8px;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        color: #fff;
+        letter-spacing: 0.3px;
+        transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: 0 8px 25px rgba(37, 99, 235, 0.35);
+        opacity: 0;
+        animation: fieldSlideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards;
+    }
+
+    .auth-submit-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -75%;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+        transform: skewX(-15deg);
+        animation: shimmer 3s infinite;
+    }
+
+    @keyframes shimmer {
+        0% {
+            left: -75%;
+        }
+
+        100% {
+            left: 150%;
+        }
+    }
+
+    .auth-submit-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 36px rgba(37, 99, 235, 0.5);
+        background: linear-gradient(135deg, #1d4ed8, #6d28d9);
+    }
+
+    .auth-submit-btn:active {
+        transform: translateY(0);
+    }
+
+    /* Divider */
+    .auth-divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 20px 0;
+        opacity: 0;
+        animation: fieldSlideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 0.9s forwards;
+    }
+
+    .auth-divider hr {
+        flex: 1;
+        border: none;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.08);
+        margin: 0;
+    }
+
+    .auth-divider span {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.25);
+    }
+
+    .auth-switch-text {
+        text-align: center;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.45);
+        opacity: 0;
+        animation: fieldSlideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) 1s forwards;
+    }
+
+    .auth-switch-text a {
+        color: #60a5fa;
+        font-weight: 700;
+        text-decoration: none;
+        transition: color 0.2s;
+    }
+
+    .auth-switch-text a:hover {
+        color: #93c5fd;
+    }
+
+    .auth-forgot-link {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.4);
+        text-decoration: none;
+        transition: color 0.2s ease;
+        letter-spacing: 0.2px;
+    }
+    .auth-forgot-link:hover {
+        color: #60a5fa;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+        .auth-left {
+            display: none;
+        }
+
+        .auth-right {
+            flex: 1;
+            border-left: none;
+        }
+    }
+</style>
+
+<div class="auth-wrapper">
+
+    <!-- ========== LEFT: Branding Panel ========== -->
+    <div class="auth-left">
+        <canvas id="particleCanvas"></canvas>
+        <div class="auth-left-content">
+            <div class="brand-logo-wrap">
+                <div class="brand-logo-icon">🌐</div>
+                <span class="brand-name">NetConnect</span>
             </div>
 
+            <div>
+                <h2 class="auth-left-headline">Selamat<br>Datang<br>Kembali</h2>
+                <p class="auth-left-desc">Platform client-server modern dengan TCP File Transfer, UDP Video Streaming,
+                    dan keamanan 2FA OTP.</p>
+            </div>
+
+            <div class="auth-left-features">
+                <div class="auth-feature-pill">
+                    <div class="pill-icon" style="background: rgba(59,130,246,0.15);">🔑</div>
+                    <span class="pill-text">Login aman dengan 2FA OTP via Email</span>
+                </div>
+                <div class="auth-feature-pill">
+                    <div class="pill-icon" style="background: rgba(139,92,246,0.15);">📂</div>
+                    <span class="pill-text">TCP File Transfer — Port 5001</span>
+                </div>
+                <div class="auth-feature-pill">
+                    <div class="pill-icon" style="background: rgba(236,72,153,0.15);">🎥</div>
+                    <span class="pill-text">UDP Video Streaming — Port 5002</span>
+                </div>
+            </div>
         </div>
 
+        <p class="auth-left-footer">© 2026 NetConnect — Pemrograman Jaringan</p>
     </div>
 
+    <!-- ========== RIGHT: Form Panel ========== -->
+    <div class="auth-right">
+
+        <div class="auth-form-header">
+            <div class="auth-icon-badge">🔑</div>
+            <h2 class="auth-title">Welcome Back</h2>
+            <p class="auth-subtitle">Masuk ke akun NetConnect Anda</p>
+        </div>
+
+        <form method="POST">
+
+            <div class="auth-field-wrap">
+                <label class="auth-field-label">Email Address</label>
+                <div class="auth-input-wrap">
+                    <i class="bi bi-envelope auth-input-icon"></i>
+                    <input type="email" class="auth-input form-control" name="email" placeholder="nama@email.com"
+                        required>
+                </div>
+            </div>
+
+            <div class="auth-field-wrap">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <label class="auth-field-label mb-0">Password</label>
+                    <a href="/forgot-password" class="auth-forgot-link">Lupa Password?</a>
+                </div>
+                <div class="auth-input-wrap">
+                    <i class="bi bi-lock auth-input-icon"></i>
+                    <input type="password" class="auth-input has-eye form-control" id="password" name="password"
+                        placeholder="••••••••" required>
+                    <button class="auth-eye-btn" type="button" id="togglePassword">
+                        <i class="bi bi-eye-slash" id="toggleIcon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="auth-submit-btn">
+                <i class="bi bi-box-arrow-in-right me-2"></i> Masuk Sekarang
+            </button>
+
+        </form>
+
+        <div class="auth-divider">
+            <hr><span>atau</span>
+            <hr>
+        </div>
+
+        <p class="auth-switch-text">
+            Belum punya akun?
+            <a href="/register">Daftar Sekarang</a>
+        </p>
+
+    </div>
 </div>
+
+<script>
+    /* ---- Password Toggle ---- */
+    document.addEventListener("DOMContentLoaded", () => {
+        const btn = document.getElementById("togglePassword");
+        const inp = document.getElementById("password");
+        const ico = document.getElementById("toggleIcon");
+        if (btn && inp && ico) {
+            btn.addEventListener("click", () => {
+                const show = inp.type === "password";
+                inp.type = show ? "text" : "password";
+                ico.className = show ? "bi bi-eye" : "bi bi-eye-slash";
+            });
+        }
+
+        /* ---- Particle Canvas ---- */
+        const canvas = document.getElementById("particleCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+
+        function resize() {
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+        }
+        resize();
+        window.addEventListener("resize", resize);
+
+        const COLORS = ["#3b82f6", "#8b5cf6", "#ec4899", "#06b6d4"];
+        const particles = Array.from({ length: 60 }, () => ({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 2.5 + 0.8,
+            vx: (Math.random() - 0.5) * 0.4,
+            vy: (Math.random() - 0.5) * 0.4,
+            color: COLORS[Math.floor(Math.random() * COLORS.length)],
+            alpha: Math.random() * 0.5 + 0.2,
+        }));
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw connecting lines
+            for (let i = 0; i < particles.length; i++) {
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 110) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(148, 163, 184, ${0.06 * (1 - dist / 110)})`;
+                        ctx.lineWidth = 1;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+
+            // Draw particles
+            particles.forEach(p => {
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = p.color + Math.round(p.alpha * 255).toString(16).padStart(2, "0");
+                ctx.fill();
+
+                // Move
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+            });
+
+            requestAnimationFrame(draw);
+        }
+        draw();
+    });
+</script>
 
 {% endblock %}

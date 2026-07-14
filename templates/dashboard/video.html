@@ -1,225 +1,327 @@
 {% extends 'layout.html' %}
 
 {% block title %}
-UDP Live Streaming
+UDP Live Streaming - NetConnect
 {% endblock %}
 
 {% block content %}
 
-<div class="container-fluid">
+<style>
+    /* ==========================================================
+       UDP VIDEO STREAM PREMIUM STYLES
+       ========================================================== */
+    .vd-container {
+        padding: 1.5rem 0 3rem;
+        animation: vdFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes vdFadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .vd-banner {
+        position: relative;
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(37, 99, 235, 0.2)) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-radius: 24px !important;
+        overflow: hidden;
+        backdrop-filter: blur(20px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3) !important;
+    }
+
+    .vd-banner::before {
+        content: '';
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, transparent 70%);
+        top: -100px;
+        right: -50px;
+        pointer-events: none;
+        filter: blur(50px);
+    }
+
+    .vd-banner-title {
+        font-size: clamp(2rem, 4vw, 2.5rem);
+        font-weight: 800;
+        letter-spacing: -1px;
+    }
+
+    .vd-banner-text {
+        font-size: 1.05rem;
+        color: rgba(255, 255, 255, 0.7);
+        max-width: 650px;
+        line-height: 1.7;
+    }
+
+    /* Video Player Screen */
+    .vd-player-card {
+        background: rgba(10, 16, 35, 0.6) !important;
+        border: 1px solid rgba(255, 255, 255, 0.08) !important;
+        border-radius: 24px !important;
+        padding: 16px !important;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4) !important;
+        overflow: hidden;
+    }
+
+    .vd-video-screen {
+        width: 100%;
+        max-width: 960px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        box-shadow: 0 0 50px rgba(16, 185, 129, 0.15);
+        transition: all 0.4s ease;
+        margin: 0 auto;
+        display: block;
+    }
+
+    .vd-video-screen:hover {
+        transform: scale(1.005);
+        box-shadow: 0 0 60px rgba(16, 185, 129, 0.25);
+        border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    /* Info Badges Grid */
+    .vd-status-card {
+        background: rgba(255, 255, 255, 0.02) !important;
+        border: 1px solid rgba(255, 255, 255, 0.05) !important;
+        border-radius: 24px !important;
+    }
+
+    .vd-pill {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        padding: 18px 12px;
+        border-radius: 18px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: all 0.3s ease;
+    }
+
+    .vd-pill:hover {
+        background: rgba(255, 255, 255, 0.06);
+        transform: translateY(-2px);
+    }
+
+    .vd-pill h6 {
+        font-size: 11px;
+        font-weight: 700;
+        color: rgba(255,255,255,0.4);
+        text-transform: uppercase;
+        margin: 0;
+        letter-spacing: 0.5px;
+    }
+
+    .vd-pill-val {
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .vd-live-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #ef4444;
+        box-shadow: 0 0 10px rgba(239, 68, 68, 0.5);
+        display: inline-block;
+        animation: vdLivePulse 1.2s infinite;
+    }
+
+    @keyframes vdLivePulse {
+        0% { transform: scale(1); opacity: 1; }
+        50% { transform: scale(1.5); opacity: 0.4; }
+        100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Change Stream Source Box */
+    .vd-upload-card {
+        background: rgba(255, 255, 255, 0.03) !important;
+        border: 1px solid rgba(255, 255, 255, 0.06) !important;
+        border-radius: 24px !important;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2) !important;
+    }
+
+    .vd-upload-title {
+        font-weight: 700;
+        font-size: 1.15rem;
+    }
+
+    .vd-upload-desc {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.5);
+        line-height: 1.6;
+    }
+
+    /* Buttons */
+    .vd-btn-upload {
+        background: linear-gradient(135deg, #0d9488, #0f766e);
+        box-shadow: 0 4px 15px rgba(13, 148, 136, 0.3);
+        border: none;
+        padding: 12px 24px;
+        border-radius: 12px;
+        font-weight: 700;
+        font-size: 14px;
+        color: #fff;
+        transition: all 0.3s ease;
+    }
+
+    .vd-btn-upload:hover {
+        background: linear-gradient(135deg, #0f766e, #115e59);
+        box-shadow: 0 8px 25px rgba(13, 148, 136, 0.5);
+        transform: translateY(-2px);
+        color: #fff;
+    }
+
+    .vd-btn-action {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 14px 28px;
+        border-radius: 14px;
+        font-weight: 700;
+        font-size: 15px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border: none;
+        color: #fff;
+    }
+
+    .vd-btn-primary {
+        background: linear-gradient(135deg, #10b981, #059669);
+        box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3);
+    }
+
+    .vd-btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 36px rgba(16, 185, 129, 0.5);
+        color: #fff;
+    }
+
+    .vd-btn-outline {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .vd-btn-outline:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.2);
+        color: #fff;
+    }
+</style>
+
+<div class="container vd-container">
 
     <!-- Header -->
-
-    <div class="card dashboard-banner shadow-lg border-0 mb-4">
-
+    <div class="card vd-banner mb-5">
         <div class="card-body p-5">
-
             <div class="row align-items-center">
-
                 <div class="col-lg-8">
-
-                    <h1 class="fw-bold text-white">
-
+                    <h1 class="vd-banner-title text-white mb-2">
                         🎥 UDP Live Streaming
-
                     </h1>
-
-                    <p class="text-light mt-3">
-
-                        Monitoring video secara realtime menggunakan
-                        protokol UDP Socket.
-
+                    <p class="vd-banner-text mt-3">
+                        Monitoring video frame secara realtime menggunakan port Socket UDP 5002. 
+                        Data gambar ditransmisikan tanpa overhead handshake untuk performa latency seminimal mungkin.
                     </p>
-
                 </div>
-
-                <div class="col-lg-4 text-center">
-
-                    <i class="bi bi-camera-video-fill display-1 text-white"></i>
-
+                <div class="col-lg-4 text-center d-none d-lg-block">
+                    <i class="bi bi-camera-video-fill text-white" style="font-size: 80px; filter: drop-shadow(0 15px 30px rgba(16, 185, 129, 0.45));"></i>
                 </div>
-
             </div>
-
         </div>
-
     </div>
 
-    <!-- Video -->
-
-    <div class="card shadow-lg border-0">
-
-        <div class="card-body text-center">
-
-            <div class="video-box">
-
-                <img
-
-                    src="{{ url_for('video.video_feed') }}"
-
-                    class="img-fluid"
-
-                    alt="UDP Streaming">
-
-            </div>
-
+    <!-- Video Feed Card -->
+    <div class="card vd-player-card mb-4">
+        <div class="card-body p-0">
+            <img src="{{ url_for('video.video_feed') }}" 
+                 class="img-fluid vd-video-screen" 
+                 alt="UDP Active Stream Feed">
         </div>
-
     </div>
 
-    <!-- Status -->
-
-    <div class="row mt-4">
-
-        <div class="col-md-3">
-
-            <div class="feature-card">
-
-                <h5>
-
-                    Protocol
-
-                </h5>
-
-                <span class="badge bg-primary">
-
-                    UDP
-
-                </span>
-
-            </div>
-
-        </div>
-
-        <div class="col-md-3">
-
-            <div class="feature-card">
-
-                <h5>
-
-                    Host
-
-                </h5>
-
-                <span class="badge bg-success">
-
-                    127.0.0.1
-
-                </span>
-
-            </div>
-
-        </div>
-
-        <div class="col-md-3">
-
-            <div class="feature-card">
-
-                <h5>
-
-                    Port
-
-                </h5>
-
-                <span class="badge bg-warning text-dark">
-
-                    5002
-
-                </span>
-
-            </div>
-
-        </div>
-
-        <div class="col-md-3">
-
-            <div class="feature-card">
-
-                <h5>
-
-                    Status
-
-                </h5>
-
-                <span class="badge bg-success">
-
-                    ● LIVE
-
-                </span>
-
-            </div>
-
-        </div>
-
-    </div>
-
-    <!-- Upload Video Streaming -->
-
-    <div class="card shadow-lg border-0 mt-4">
-
+    <!-- Status Info Badges -->
+    <div class="card vd-status-card mb-4">
         <div class="card-body p-4">
+            <div class="row g-3 text-center">
+                
+                <div class="col-6 col-md-3">
+                    <div class="vd-pill">
+                        <h6>Protocol</h6>
+                        <span class="vd-pill-val text-primary">UDP Socket</span>
+                    </div>
+                </div>
 
-            <h5 class="mb-3">
-                <i class="bi bi-cloud-arrow-up-fill text-info"></i>
-                Ganti Video Streaming
+                <div class="col-6 col-md-3">
+                    <div class="vd-pill">
+                        <h6>Host Address</h6>
+                        <span class="vd-pill-val text-info">127.0.0.1</span>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="vd-pill">
+                        <h6>UDP Port</h6>
+                        <span class="vd-pill-val text-warning">5002</span>
+                    </div>
+                </div>
+
+                <div class="col-6 col-md-3">
+                    <div class="vd-pill">
+                        <h6>Transmission Status</h6>
+                        <span class="vd-pill-val text-danger d-flex align-items-center justify-content-center gap-2">
+                            <span class="vd-live-dot"></span> LIVE
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Source Section -->
+    <div class="card vd-upload-card mb-5">
+        <div class="card-body p-4">
+            <h5 class="vd-upload-title text-white mb-3">
+                <i class="bi bi-cloud-arrow-up-fill text-teal" style="color: #0d9488;"></i> Ganti Sumber Video UDP
             </h5>
-
-            <p class="text-light small mb-3">
-                Upload file video baru untuk mengganti sumber streaming UDP.
-                Setelah upload berhasil, klik <strong>Refresh Stream</strong> di atas untuk memuat video baru.
-                <br>Format yang didukung: <code>.mp4, .avi, .mov, .mkv, .webm</code>
+            <p class="vd-upload-desc mb-4">
+                Unggah file video multimedia lokal Anda (.mp4, .avi, .mov, .mkv, atau .webm). 
+                Server akan men-decode berkas tersebut dan menyiarkannya sebagai payload UDP frame demi frame.
             </p>
 
-            <form method="POST"
-                  action="/upload-video"
-                  enctype="multipart/form-data"
-                  class="d-flex gap-3 align-items-center flex-wrap">
-
-                <input
-                    type="file"
-                    name="video"
-                    class="form-control"
-                    accept=".mp4,.avi,.mov,.mkv,.webm"
-                    style="max-width: 400px;"
-                    required>
-
-                <button type="submit"
-                        class="btn btn-info fw-bold">
-                    <i class="bi bi-upload"></i>
-                    Upload Video
-                </button>
-
+            <form method="POST" action="/upload-video" enctype="multipart/form-data" class="row g-3 align-items-center">
+                <div class="col-md-8">
+                    <input type="file" 
+                           name="video" 
+                           class="form-control" 
+                           accept=".mp4,.avi,.mov,.mkv,.webm" 
+                           required>
+                </div>
+                <div class="col-md-4">
+                    <button type="submit" class="btn vd-btn-upload w-100">
+                        <i class="bi bi-upload me-2"></i> Mulai Streaming Video Baru
+                    </button>
+                </div>
             </form>
-
         </div>
-
     </div>
 
-    <!-- Action -->
-
-    <div class="text-center mt-4 mb-5">
-
-        <a href="/video"
-            class="btn btn-primary btn-lg me-3">
-
-            <i class="bi bi-arrow-clockwise"></i>
-
-            Refresh Stream
-
+    <!-- Bottom Actions -->
+    <div class="d-flex justify-content-center gap-3 mb-5">
+        <a href="/video" class="vd-btn-action vd-btn-primary">
+            <i class="bi bi-arrow-clockwise"></i> Refresh Stream Feed
         </a>
-
-        <a href="/dashboard"
-
-            class="btn btn-outline-light btn-lg">
-
-            <i class="bi bi-house-fill"></i>
-
-            Dashboard
-
+        <a href="/dashboard" class="vd-btn-action vd-btn-outline">
+            <i class="bi bi-house-fill me-2"></i> Kembali ke Dashboard
         </a>
-
     </div>
 
 </div>
 
-{% endblock %}
+{% endblock %}

@@ -1,0 +1,246 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+Profil Saya - NetConnect
+{% endblock %}
+
+{% block content %}
+
+<style>
+    .profile-card {
+        background: rgba(255, 255, 255, 0.03) !important;
+        border: 1px solid rgba(255, 255, 255, 0.06) !important;
+        border-radius: 20px !important;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2) !important;
+        backdrop-filter: blur(15px);
+    }
+
+    .profile-header-badge {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #3b82f6, #818cf8);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        color: #fff;
+        margin: 0 auto 15px;
+        box-shadow: 0 8px 20px rgba(59, 130, 246, 0.25);
+    }
+
+    .section-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #fff;
+        border-left: 3px solid #3b82f6;
+        padding-left: 10px;
+        margin-bottom: 20px;
+    }
+
+    .form-control-premium {
+        background: rgba(255, 255, 255, 0.05) !important;
+        border: 1px solid rgba(255, 255, 255, 0.1) !important;
+        color: #fff !important;
+        border-radius: 12px !important;
+        padding: 11px 15px !important;
+        font-size: 14px;
+        transition: all 0.25s ease;
+    }
+
+    .form-control-premium:focus {
+        background: rgba(255, 255, 255, 0.08) !important;
+        border-color: #3b82f6 !important;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15) !important;
+    }
+
+    .profile-btn {
+        background: linear-gradient(135deg, #2563eb, #3b82f6);
+        border: none;
+        padding: 11px 20px;
+        font-size: 14px;
+        font-weight: 700;
+        border-radius: 12px;
+        color: #fff;
+        transition: all 0.25s ease;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+
+    .profile-btn:hover {
+        background: linear-gradient(135deg, #1d4ed8, #2563eb);
+        box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+        transform: translateY(-1px);
+    }
+
+    /* Eye toggle btn styling */
+    .pw-input-wrap {
+        position: relative;
+    }
+
+    .pw-eye-btn {
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: rgba(255, 255, 255, 0.35);
+        font-size: 17px;
+        cursor: pointer;
+        padding: 0;
+    }
+
+    .pw-eye-btn:hover {
+        color: rgba(255, 255, 255, 0.7);
+    }
+
+    .info-label {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.4);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 2px;
+    }
+
+    .info-value {
+        font-size: 15px;
+        color: #fff;
+        font-weight: 600;
+        margin-bottom: 16px;
+    }
+</style>
+
+<div class="row justify-content-center">
+    <div class="col-lg-10 col-xl-9">
+        
+        <!-- Profile Panel -->
+        <div class="card profile-card p-4 p-md-5">
+            
+            <div class="text-center mb-5">
+                <div class="profile-header-badge">
+                    <i class="bi bi-person-fill"></i>
+                </div>
+                <h3 class="fw-bold text-white mb-1">{{ user.fullname }}</h3>
+                <p class="text-info mb-0" style="font-size: 14px; font-weight: 600;">{{ user.email }}</p>
+            </div>
+
+            <div class="row g-5">
+                
+                <!-- Left Column: User Registered Details -->
+                <div class="col-md-5 border-end border-white border-opacity-10">
+                    <h5 class="section-title">Data Terdaftar</h5>
+                    
+                    <div class="info-label">Nama Lengkap</div>
+                    <div class="info-value">{{ user.fullname }}</div>
+                    
+                    <div class="info-label">Alamat Email</div>
+                    <div class="info-value">{{ user.email }}</div>
+                    
+                    <div class="info-label">Tanggal Registrasi</div>
+                    <div class="info-value">{{ user.created_at.strftime('%d %B %Y - %H:%M') if user.created_at else '-' }}</div>
+                    
+                    <div class="info-label">Status Akun</div>
+                    <div class="info-value text-success d-flex align-items-center gap-2">
+                        <i class="bi bi-patch-check-fill"></i> Terverifikasi (2FA)
+                    </div>
+
+                    <!-- Form Update Name -->
+                    <form method="POST" class="mt-4 pt-3 border-top border-white border-opacity-10">
+                        <input type="hidden" name="action" value="update_profile">
+                        <h5 class="section-title" style="font-size: 0.95rem; border-color: #818cf8;">Update Profil</h5>
+                        
+                        <div class="mb-3">
+                            <label class="form-label" style="font-size: 12px; color: rgba(255,255,255,0.65);">Ubah Nama Lengkap</label>
+                            <input type="text" class="form-control form-control-premium" name="fullname" value="{{ user.fullname }}" required>
+                        </div>
+                        
+                        <button type="submit" class="btn profile-btn w-100">
+                            <i class="bi bi-save-fill me-2"></i> Simpan Perubahan
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Right Column: Change Password -->
+                <div class="col-md-7">
+                    <h5 class="section-title" style="border-color: #10b981;">Ubah Password Baru</h5>
+                    
+                    <form method="POST">
+                        <input type="hidden" name="action" value="change_password">
+                        
+                        <!-- Old Password -->
+                        <div class="mb-3">
+                            <label class="form-label" style="font-size: 12px; color: rgba(255,255,255,0.65);">Password Lama</label>
+                            <div class="pw-input-wrap">
+                                <input type="password" class="form-control form-control-premium" id="old_password" name="old_password" placeholder="••••••••" required>
+                                <button class="pw-eye-btn" type="button" onclick="toggleVisibility('old_password', 'old_eye_icon')">
+                                    <i class="bi bi-eye-slash" id="old_eye_icon"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- New Password -->
+                        <div class="mb-3">
+                            <label class="form-label" style="font-size: 12px; color: rgba(255,255,255,0.65);">Password Baru</label>
+                            <div class="pw-input-wrap">
+                                <input type="password" class="form-control form-control-premium" id="new_password" name="new_password" placeholder="••••••••" minlength="6" required>
+                                <button class="pw-eye-btn" type="button" onclick="toggleVisibility('new_password', 'new_eye_icon')">
+                                    <i class="bi bi-eye-slash" id="new_eye_icon"></i>
+                                </button>
+                            </div>
+                            <div id="passwordHelpBlock" class="form-text text-white-50" style="font-size: 11px;">
+                                Password baru minimal harus terdiri dari 6 karakter.
+                            </div>
+                        </div>
+
+                        <!-- Confirm New Password -->
+                        <div class="mb-4">
+                            <label class="form-label" style="font-size: 12px; color: rgba(255,255,255,0.65);">Konfirmasi Password Baru</label>
+                            <div class="pw-input-wrap">
+                                <input type="password" class="form-control form-control-premium" id="confirm_password" name="confirm_password" placeholder="••••••••" required>
+                                <button class="pw-eye-btn" type="button" onclick="toggleVisibility('confirm_password', 'confirm_eye_icon')">
+                                    <i class="bi bi-eye-slash" id="confirm_eye_icon"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="row g-2">
+                            <div class="col-sm-6">
+                                <button type="submit" class="btn profile-btn w-100" style="background: linear-gradient(135deg, #059669, #10b981); box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);">
+                                    <i class="bi bi-check-circle-fill me-2"></i> Update Password
+                                </button>
+                            </div>
+                            <div class="col-sm-6">
+                                <a href="/dashboard" class="btn btn-outline-light w-100" style="border-radius: 12px; padding: 11px; font-size: 14px; font-weight: 600;">
+                                    Batal
+                                </a>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script>
+    function toggleVisibility(inputId, iconId) {
+        const input = document.getElementById(inputId);
+        const icon = document.getElementById(iconId);
+        
+        if (input.type === "password") {
+            input.type = "text";
+            icon.classList.remove("bi-eye-slash");
+            icon.classList.add("bi-eye");
+        } else {
+            input.type = "password";
+            icon.classList.remove("bi-eye");
+            icon.classList.add("bi-eye-slash");
+        }
+    }
+</script>
+
+{% endblock %}

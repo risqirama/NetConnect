@@ -8,6 +8,8 @@ from flask_login import login_required
 from flask_login import current_user
 
 from services.tcp_client import send_file
+from models.user import db, User
+from werkzeug.security import generate_password_hash, check_password_hash
 
 import os
 
@@ -107,4 +109,51 @@ def upload_video():
     except Exception as e:
         flash(f"Gagal menyimpan video: {str(e)}", "danger")
 
-    return redirect("/video")
+    return redirect("/video")
+
+
+@dashboard.route("/profile", methods=["GET", "POST"])
+@login_required
+def profile():
+    if request.method == "POST":
+        action = request.form.get("action")
+
+        if action == "update_profile":
+            fullname = request.form.get("fullname", "").strip()
+            if not fullname:
+                flash("Nama lengkap tidak boleh kosong.", "warning")
+                return redirect("/profile")
+
+            current_user.fullname = fullname
+            db.session.commit()
+            flash("Profil berhasil diperbarui.", "success")
+            return redirect("/profile")
+
+        elif action == "change_password":
+            old_password = request.form.get("old_password")
+            new_password = request.form.get("new_password")
+            confirm_password = request.form.get("confirm_password")
+
+            if not old_password or not new_password or not confirm_password:
+                flash("Semua bidang password harus diisi.", "warning")
+                return redirect("/profile")
+
+            if not check_password_hash(current_user.password, old_password):
+                flash("Password lama Anda salah.", "danger")
+                return redirect("/profile")
+
+            if new_password != confirm_password:
+                flash("Konfirmasi password baru tidak cocok.", "danger")
+                return redirect("/profile")
+
+            if len(new_password) < 6:
+                flash("Password baru minimal harus 6 karakter.", "danger")
+                return redirect("/profile")
+
+            current_user.password = generate_password_hash(new_password)
+            db.session.commit()
+            flash("Password berhasil diubah. Silakan gunakan password baru pada login berikutnya.", "success")
+            return redirect("/profile")
+
+    return render_template("dashboard/profile.html", user=current_user)
+
